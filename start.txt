@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.anuragstpl.baggagecheck/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.anuragstpl.baggagecheck/.MainActivity
+TotalTime: 2687
+WaitTime: 2726
+Complete

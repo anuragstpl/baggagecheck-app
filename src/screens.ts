@@ -108,7 +108,7 @@ export function titleScreen(): Screen {
     async mounted(root) {
       const st = await core<State>("state");
       root.querySelector("#coins-top")!.append(coinRow(st.coins));
-      const doneToday = st.dailyLast === todayIndex();
+      const doneToday = st.dailyStreak > 0 && st.dailyLast === todayIndex();
       root.querySelector("#title-buttons")!.append(
         h("button", { class: "btn primary wide big", id: "btn-play", onclick: () => go(shiftScreen({ day: st.day })) }, h("span", { html: icon.play }), ` Start shift · Day ${st.day}`),
         h("button", { class: "btn wide daily", id: "btn-daily", disabled: doneToday, onclick: () => go(shiftScreen({ daily: todayIndex() })) },

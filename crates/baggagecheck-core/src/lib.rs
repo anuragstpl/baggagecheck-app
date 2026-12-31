@@ -721,7 +721,7 @@ impl Game {
                 let mut next = false;
                 let mut streak = s.daily_streak;
                 if let Some(d) = self.daily_today.take() {
-                    if s.daily_last != d {
+                    if s.daily_last != d || s.daily_streak == 0 {
                         streak = if s.daily_last == d - 1 { s.daily_streak + 1 } else { 1 };
                         s.daily_streak = streak;
                         s.daily_best = s.daily_best.max(streak);

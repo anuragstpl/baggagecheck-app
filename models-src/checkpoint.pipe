@@ -1,0 +1,33 @@
+# The security checkpoint, set pieces for three.js (Y up after export). Desk faces -y (towards the
+# traveller); the officer (the camera) stands at +y behind it. Real sizes in metres.
+flat()
+def P(p, n, c, r=0.6) = mat(p, n, color=c, roughness=r)
+# the officer's desk: a counter with a wood top and a monitor
+desk_body = box(1.5, 0.6, 0.95, z0=0) | bevel(vertical, 0.03, segs=2) | P("desk", "#d8dde3")
+desk_top = box(1.56, 0.66, 0.04, z0=0.95) | bevel(all, 0.012, segs=2) | P("wood", "#b98a5a", 0.5)
+desk_stripe = box(1.52, 0.02, 0.12, at=(0, -0.301, 0.75)) | P("stripe", "#2f6f8f")
+monitor = box(0.42, 0.04, 0.28, at=(0.45, 0.12, 1.2)) | bevel(all, 0.01) | add(box(0.06, 0.06, 0.1, at=(0.45, 0.14, 1.03))) | P("dark", "#2b2f36", 0.4)
+stamp = cyl(0.03, 0.04, z0=0.99, at=(-0.35, 0.05, 0)) | add(sphere(0.035, at=(-0.35, 0.05, 1.06), segs=12, rings=8)) | P("stamp", "#c0392b", 0.5)
+ink_pad = box(0.1, 0.07, 0.015, z0=0.99, at=(-0.2, 0.08, 0)) | P("dark", "#2b2f36")
+mug = pipe(0.035, 0.03, 0.09, z0=0.99, at=(-0.6, 0.15, 0)) | add(torus(0.025, 0.006) | rot(90, 0, 0) | move(-0.64, 0.15, 1.04)) | P("mug", "#f2c14e", 0.4)
+coffee = cyl(0.03, 0.005, z0=1.065, at=(-0.6, 0.15, 0)) | P("coffee", "#5b3a22", 0.3)
+plant_pot = cone(0.06, 0.05, 0.1, z0=0.99, at=(0.68, 0.2, 0)) | P("pot", "#c96b3a")
+plant_leaves = join([sphere(0.05, segs=10, rings=6) | scale(0.6, 0.6, 1.4) | rot(25 * cos(a), 25 * sin(a), 0) | move(0.68 + 0.04 * cos(a), 0.2 + 0.04 * sin(a), 1.15) for a in linspace(0, 2 * pi, 7)[0:6]]) | P("leaf", "#4f9a5a")
+radio = box(0.18, 0.08, 0.1, z0=0.99, at=(-0.62, -0.12, 0)) | bevel(all, 0.015) | add(cyl(0.025, 0.012, axis=y, at=(-0.66, -0.165, 1.04))) | P("radio", "#9b59b6", 0.5)
+# the X-ray machine and its belt, to the officer's left (-x), bags travel towards the camera (+y)
+belt_frame = box(0.62, 3.2, 0.7, z0=0, at=(-1.35, 0.6, 0)) | bevel(vertical, 0.02) | P("grey", "#aeb5bd")
+belt_top = box(0.56, 3.2, 0.02, z0=0.7, at=(-1.35, 0.6, 0)) | P("belt", "#33383f", 0.8)
+xray_box = box(0.9, 1.1, 1.0, z0=0.6, at=(-1.35, 0.2, 0)) | bevel(all, 0.06, segs=3) | cut(box(0.66, 1.3, 0.5, z0=0.7, at=(-1.35, 0.2, 0))) | P("xray", "#e9edf1", 0.4)
+xray_band = box(0.92, 1.12, 0.12, z0=1.25, at=(-1.35, 0.2, 0)) | P("stripe", "#2f6f8f")
+xray_light = sphere(0.04, at=(-1.35, -0.36, 1.45), segs=12, rings=8) | P("lamp", "#ff5544", 0.2)
+curtain = join([box(0.07, 0.01, 0.48, z0=0.72, at=(-1.62 + 0.075 * i, -0.36, 0)) for i in range(8)]) | P("curtain", "#3a3f46", 0.9)
+# queue posts with a blue tape, behind the traveller
+posts = cyl(0.03, 0.95, z0=0, at=[(x, -2.4, 0) for x in (-1.0, 0.2, 1.4)], segs=12) | add(cyl(0.15, 0.03, z0=0, at=[(x, -2.4, 0) for x in (-1.0, 0.2, 1.4)], segs=16)) | P("chrome", "#b8bec6", 0.3)
+tape = join(box(1.2, 0.01, 0.06, at=(-0.4, -2.4, 0.86)), box(1.2, 0.01, 0.06, at=(0.8, -2.4, 0.86))) | P("tape", "#3b7dd8")
+# the back wall bits: a departures board frame and a big window frame
+board = box(2.2, 0.1, 0.9, z0=2.0, at=(0.3, -6.9, 0)) | bevel(all, 0.03) | P("dark", "#2b2f36", 0.4)
+window_frames = join([box(0.08, 0.12, 2.6, z0=0.4, at=(x, -6.95, 0)) for x in (-4.0, -2.4, -0.8, 0.8, 2.4, 4.0)] + [box(8.2, 0.12, 0.08, z0=z, at=(0, -6.95, 0)) for z in (0.4, 1.7, 3.0)]) | P("frame", "#c7ccd2", 0.4)
+bench = box(1.6, 0.45, 0.06, z0=0.42, at=(-2.6, -5.6, 0)) | add(box(0.06, 0.4, 0.42, z0=0, at=[(-3.3, -5.6, 0), (-1.9, -5.6, 0)])) | P("bench", "#3b7dd8", 0.5)
+camera((0.2, 2.2, 1.7), (0, -2.5, 1.0), fov=45)
+world(top=(0.95, 0.95, 0.95), horizon=(0.9, 0.9, 0.9), strength=1)
+render(size=(500, 800), spp=16)
